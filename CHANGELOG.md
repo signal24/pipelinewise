@@ -1,6 +1,46 @@
+0.76.1 (2026-04-30)
+-------------------
+- Bump `requests` to `2.33.1`
+- Update `tap-salesforce` for Python 3.12
+
+0.76.0 (2026-04-16)
+-------------------
+- Updates for Python 3.12 
+
+0.75.0 (2026-04-07)
+-------------------
+- `pipelinewise-tap-postgres` from `2.1.0` to `2.2.0`
+    - Use wal2json non-row messages to detect that wal has moved on.
+
+0.74.4 (2026-03-30)
+-------------------
+- Better handling of CSV bulk upload to Snowflake during Full and Partial sync
+
+0.74.3 (2026-02-26)
+-------------------
+- `pipelinewise-target-snowflake` from `2.5.1` to `2.5.2`
+    - Support creating new Iceberg tables for pure Singer replications
+
+0.74.2 (2026-02-25)
+-------------------
+- `pipelinewise-target-snowflake` from `2.5.0` to `2.5.1`
+    - Support schema changes on existing Iceberg tables
+
+0.74.0 (2026-02-10)
+-------------------
+- `pipelinewise-target-snowflake` from `2.4.1` to `2.5.0`
+    - Add utility to migrate Native tables to Iceberg tables.
+    - Support updating data in Iceberg tables
+
+0.73.2 (2026-02-06)
+-------------------
+- Upgrade tap-github to 1.2.0 with enhanced rate limit handling
+- Fix `target-snowflake` crash when schema properties have no `type` (affecting Salesforce history streams like `LeadHistory` and `OpportunityFieldHistory`)
+- Bump `pipelinewise-target-snowflake` from `2.4.0` to `2.4.1`
+
 0.73.1 (2025-09-16)
 -------------------
-- Bump tap-jira version 
+- Bump tap-jira version
 
 0.73.0 (2025-08-07)
 -------------------

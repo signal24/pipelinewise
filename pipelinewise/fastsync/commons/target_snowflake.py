@@ -18,7 +18,7 @@ LOGGER = logging.getLogger(__name__)
 logging.getLogger('snowflake.connector').setLevel(logging.WARNING)
 
 
-# pylint: disable=missing-function-docstring,no-self-use,too-many-arguments
+# pylint: disable=missing-function-docstring,too-many-arguments
 class FastSyncTargetSnowflake:
     """
     Common functions for fastsync to Snowflake
@@ -214,6 +214,7 @@ class FastSyncTargetSnowflake:
         sql = 'DROP TABLE IF EXISTS {}."{}"'.format(target_schema, target_table.upper())
         self.query(sql, query_tag_props={'schema': target_schema, 'table': table_name})
 
+    # pylint: disable=too-many-positional-arguments
     def create_table(
         self,
         target_schema: str,
@@ -324,7 +325,7 @@ class FastSyncTargetSnowflake:
         stage = self.connection_config['stage']
         sql = (
             f'COPY INTO {target_schema}."{target_table.upper()}" FROM \'@{stage}/{s3_key}\''
-            f' FILE_FORMAT = (type=CSV escape=\'\\x1e\' escape_unenclosed_field=\'\\x1e\''
+            f' FILE_FORMAT = (type=CSV escape=NONE escape_unenclosed_field=\'\\x1e\''
             f' field_optionally_enclosed_by=\'\"\' skip_header={int(skip_csv_header)}'
             f' compression=GZIP binary_format=HEX)'
         )
